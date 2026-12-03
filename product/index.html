@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Home Pod Machine: the product</title>
+<meta name="description" content="The Home Pod Machine in 3D: turn it, open it, see how it learns each person’s cup. A student concept, not a Lavazza product.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" href="../ai/icon-192.png">
+<link rel="apple-touch-icon" href="../ai/icon-180.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jura:wght@500;600&display=swap">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -163,7 +167,7 @@ h1 { font-family: Jura, Inter, Arial, sans-serif; font-weight: 500; letter-spaci
 </head>
 <body>
 <main id="stage">
-  <nav class="bar"><a class="brand" href="../" data-keep>Home Pod Machine</a><span class="links"><a class="on" href="./" data-keep>Product</a><a href="../mvp/" data-keep>App</a><a href="../mvp/?tab=order" data-keep>Pods</a></span><span></span></nav>
+  <nav class="bar"><a class="brand" href="../" data-keep>Home Pod Machine</a><span class="links"><a class="on" href="./" data-keep>Product</a><a href="../ai/" data-keep>App</a><a href="../ai/?tab=pods" data-keep>Pods</a></span><span></span></nav>
   <div id="hots"></div>
   <button type="button" id="zoomBack" hidden>Zoom out</button>
   <div id="dispPanel" hidden><b>The display</b><button type="button" data-s="home">Your name, your cup</button><button type="button" data-s="feedback">One tap of feedback</button><button type="button" data-s="reorder">Asks before it reorders</button><button type="button" id="dispBack">Back</button></div>
@@ -176,12 +180,12 @@ h1 { font-family: Jura, Inter, Arial, sans-serif; font-weight: 500; letter-spaci
     <p class="price"><b>&pound;99</b>planned price &middot; not on sale yet</p>
     <p class="lede">Tap your name. Get your cup.</p>
     <ul class="facts"><li>12 cm wide, 26 cm tall, 29 cm deep</li><li>Takes an espresso cup or a mug</li><li>Works without an app</li></ul>
-    <div class="act"><button type="button" class="gold" id="buy">Buy now</button><button type="button" id="podBtn" hidden>Put a pod in</button><a class="applink-small" href="../mvp/" data-keep><button type="button" tabindex="-1" onclick="location.href=this.parentNode.href;return false">Open the app</button></a></div>
+    <div class="act"><button type="button" class="gold" id="buy">Buy now</button><button type="button" id="podBtn" hidden>Put a pod in</button><a class="applink-small" href="../ai/" data-keep><button type="button" tabindex="-1" onclick="location.href=this.parentNode.href;return false">Open the app</button></a></div>
     <p id="buyMsg" hidden>You cannot buy it yet. This is a concept test for a university course, so nothing is sold or charged. <a href="../" data-keep>Leave your email on the start page</a> and we tell you if it becomes real.</p>
     <p class="hint" id="hint">Drag to turn the machine all the way round. Tap a name on its display.</p>
   </div>
 
-  <a class="appcard" id="appCard" href="../mvp/" data-keep aria-label="Open the app">
+  <a class="appcard" id="appCard" href="../ai/" data-keep aria-label="Open the app">
     <span class="ph"><span class="sc"><b>Good morning</b><i>9 pods left<br>enough until Saturday</i><i>Anna &middot; mild mug<br>Mum &middot; strong cup</i><u>Order pods</u></span></span>
     <strong>The app</strong><small>Optional. Tap the phone to try it.</small></a>
   <p class="note corner">Student concept for a course project. Not a Lavazza product and not affiliated with Lavazza.</p>
@@ -226,8 +230,7 @@ h1 { font-family: Jura, Inter, Arial, sans-serif; font-weight: 500; letter-spaci
 
   <div id="fallback"><p>This 3D model needs WebGL, which this browser has switched off.</p></div>
 </main>
-<footer class="site"><div class="cols"><div><b>Company</b><a href="#">About</a><a href="#">Contact</a><a href="#">Press</a></div><div><b>Help</b><a href="#">Delivery</a><a href="#">Returns</a><a href="#">FAQ</a></div><div><b>Legal</b><a href="#">Imprint</a><a href="#">Privacy</a><a href="#">Terms</a></div></div><p>Placeholder links and information. Student concept for a course at ESCP Business School. Not a Lavazza product and not affiliated with Lavazza.</p></footer>
-<script>document.querySelectorAll('footer.site a').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); document.querySelector('footer.site p').textContent = a.textContent + ': placeholder, there is no page behind this link yet. Student concept for a course at ESCP Business School. Not a Lavazza product and not affiliated with Lavazza.'; }); });</script>
+<footer class="site"><div class="cols"><div><b>Explore</b><a href="../">Start page</a><a href="../ai/">The app</a><a href="../ai/?tab=pods">Pods</a></div><div><b>The project</b><a href="../ai/?tab=ai">How the AI learns</a><a href="../ai/?tab=data">Your data</a><a href="../mvp/">First prototype</a></div></div><p>Student concept for a course at ESCP Business School. Not a Lavazza product and not affiliated with Lavazza.</p></footer>
 
 <script type="importmap">
 { "imports": {
