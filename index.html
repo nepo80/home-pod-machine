@@ -498,8 +498,6 @@ for (const form of document.querySelectorAll('.mail')) {
   field.addEventListener('focus', () => { typing = true; typedAt = scrollY; });
   field.addEventListener('blur', () => { typing = false; if (touch && Math.abs(scrollY - typedAt) > 2) scrollTo(0, typedAt); });
 }
-if (kept('podMachineTap')) { counted = true; page.classList.add('tapped'); }
-if (kept('podMachineMail')) { mailed = true; page.classList.add('tapped', 'mailed'); }
 
 /* ---------- Scene (1 unit = 1 cm) ---------- */
 const W = 12, BASE_H = 1.2, TOP = 26, BACK = -14.9, FRONT = 14.1;
