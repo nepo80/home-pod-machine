@@ -1003,6 +1003,50 @@ function readScroll() {
   root.classList.toggle('scrolled', f > 0.08);
 }
 addEventListener('scroll', readScroll, { passive: true });
+/* One scroll, one block of copy: a wheel notch, a trackpad swipe, a finger swipe or an arrow key
+   glides to the next (or previous) section, so the next text is on screen after exactly one gesture.
+   While the page glides, and while a trackpad's momentum is still arriving, further input is ignored. */
+if (pinned) {
+  let anim = 0, busyUntil = 0, lastWheel = 0, lastMag = 0, acc = 0, gesture = false, ty = null;
+  const stops = () => [...new Set([...sections.map(s => s.offsetTop), Math.max(0, root.scrollHeight - innerHeight)])].sort((a, b) => a - b);
+  const glide = to => {
+    const from = scrollY, d = to - from, t0 = performance.now(), dur = Math.min(950, 500 + Math.abs(d) * 0.25);
+    cancelAnimationFrame(anim); busyUntil = t0 + dur + 150;
+    const tick = now => { const k = Math.min(1, (now - t0) / dur), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; scrollTo(0, Math.round(from + d * e)); anim = k < 1 ? requestAnimationFrame(tick) : 0; };
+    anim = requestAnimationFrame(tick);
+  };
+  const go = dir => { const y = scrollY, st = stops(), t = dir > 0 ? st.find(v => v > y + 4) : [...st].reverse().find(v => v < y - 4); if (t !== undefined) glide(t); };
+  addEventListener('wheel', e => {
+    if (e.ctrlKey || typing || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+    e.preventDefault();
+    const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY, mag = Math.abs(dy), now = performance.now(), quiet = now - lastWheel, prev = lastMag;
+    lastWheel = now; lastMag = mag;
+    if (now < busyUntil) return;                                                       // still gliding
+    // after a move, the rest of the same gesture (a trackpad's fading momentum) is ignored;
+    // a pause, or a clearly stronger push, starts the next gesture
+    if (gesture) { if (quiet < 400 && !(mag > prev * 1.5 + 4)) return; gesture = false; acc = 0; }
+    if (quiet > 300) acc = 0;
+    acc += dy;
+    if (Math.abs(acc) < 24) return;
+    const dir = Math.sign(acc); acc = 0; gesture = true; go(dir);
+  }, { passive: false });
+  addEventListener('touchstart', e => { ty = typing || e.touches.length > 1 ? null : e.touches[0].clientY; }, { passive: true });
+  addEventListener('touchmove', e => { if (ty !== null && e.cancelable) e.preventDefault(); }, { passive: false });
+  addEventListener('touchend', e => {
+    if (ty === null) return; const dy = ty - e.changedTouches[0].clientY; ty = null;
+    if (Math.abs(dy) > 30 && performance.now() >= busyUntil) go(Math.sign(dy));
+  }, { passive: true });
+  addEventListener('keydown', e => {
+    if (typing || e.altKey || e.ctrlKey || e.metaKey || e.target.closest('input, textarea, select')) return;
+    const k = e.key, dir = k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !e.shiftKey) ? 1 : k === 'ArrowUp' || k === 'PageUp' || (k === ' ' && e.shiftKey) ? -1 : 0;
+    if (k === ' ' && e.target.closest('button, a')) return;
+    if (dir) { e.preventDefault(); if (performance.now() >= busyUntil) go(dir); }
+    else if (k === 'Home' || k === 'End') { e.preventDefault(); glide(k === 'Home' ? 0 : stops().pop()); }
+  });
+  // after a rotation or resize, settle on the nearest section again
+  let rt = 0;
+  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (anim || typing) return; const y = scrollY, st = stops(); const t = st.reduce((m, v) => Math.abs(v - y) < Math.abs(m - y) ? v : m, st[0]); if (Math.abs(t - y) > 4) scrollTo(0, t); }, 250); });
+}
 function resize() {
   const w = innerWidth, h = Math.round(canvas.clientHeight) || innerHeight;
   if (lite && w === vw && Math.abs(h - vh) < vh * 0.2) { readScroll(); return; }      // a phone toolbar sliding in or out is not a resize
