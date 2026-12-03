@@ -106,15 +106,19 @@ raf = requestAnimationFrame(frame);
 raf = requestAnimationFrame(frame);
 }
 w.hidden = false;
-document.addEventListener('click', function (e) {
-var b = e.target.closest && e.target.closest('button'); if (!b || w.hidden) return;
-if (b.dataset.act === 'demo') return close();
-if (b.dataset.w !== 'connect' || w.classList.contains('go')) return;
+var pass = false, after = null;
+function connect() {
+if (w.classList.contains('go')) return;
 w.classList.add('go'); phase = 0; phaseAt = performance.now();
 var cv = document.getElementById('wcv');
 if (cv && cv.getContext && !matchMedia('(prefers-reduced-motion: reduce)').matches) swarm(cv);
 steps.forEach(function (s, i) { timers.push(setTimeout(function () { step.textContent = s[1]; phase = i; phaseAt = performance.now(); if (i === steps.length - 1) w.classList.add('ok'); }, s[0])); });
-timers.push(setTimeout(close, END));
+timers.push(setTimeout(function () { close(); if (after) { pass = true; after.click(); pass = false; after = null; } }, END));
+}
+document.addEventListener('click', function (e) {
+var b = e.target.closest && e.target.closest('button'); if (!b || w.hidden || pass) return;
+if (b.dataset.act === 'demo') { e.preventDefault(); e.stopImmediatePropagation(); after = b; return connect(); }
+if (b.dataset.w === 'connect') connect();
 }, true);
 })();
 </script>
